@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>main</title>
+<meta name="claude:search" content="Tarjeta animada del Día de la Madre. Primero aparece un sobre cerrado; al tocarlo se abre, empieza a caer una lluvia de pétalos y se muestra una segunda pantalla con un ramo de flores que crece y florece sobre un fondo de pétalos en movimiento. Estilo tarjeta de felicitación digital, en español.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff1f4; --ink:#3a1230; --soft:#7a4a6b;
+  --p1:#ff7a9c; --p2:#e0407f; --p3:#ff9e5e; --gold:#ffc857; --leaf:#3f9a74;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#241030;--ink:#ffeef3;--soft:#d9a9c4;--leaf:#5fb894}
+}
+:root[data-theme="dark"]{--bg:#241030;--ink:#ffeef3;--soft:#d9a9c4;--leaf:#5fb894}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;line-height:1.6;overflow-x:hidden;min-height:100vh}
+button:focus-visible{outline:3px solid var(--p2);outline-offset:6px}
+
+/* Pétalos de fondo */
+.petal{position:fixed;top:-30px;z-index:0;border-radius:100% 0 100% 0;pointer-events:none;opacity:0;animation:fall linear both}
+@keyframes fall{
+  0%{transform:translate(0,0) rotate(0deg);opacity:0}
+  8%{opacity:1}
+  30%{transform:translate(calc(var(--dx)*.5),32vh) rotate(calc(var(--rot)*.3))}
+  60%{transform:translate(calc(var(--dx)*-.3),68vh) rotate(calc(var(--rot)*.65))}
+  100%{transform:translate(var(--dx),112vh) rotate(var(--rot));opacity:.9}
+}
+@keyframes soft{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+
+/* Pantalla 1: sobre */
+.intro{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px 20px;text-align:center}
+.intro.leave{animation:leave .6s ease forwards}
+@keyframes leave{to{opacity:0;transform:scale(1.04)}}
+.hint{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.1;margin:0;letter-spacing:-.01em}
+.tap{color:var(--soft);margin:0}
+button.env{position:relative;display:block;width:min(82vw,340px);aspect-ratio:3/2;margin-top:120px;padding:0;background:none;border:0;border-radius:0;color:inherit;perspective:900px;cursor:pointer}
+.env>span{position:absolute}
+.env-back{inset:0;background:var(--p2);border-radius:10px}
+.env-paper{left:8%;right:8%;top:8%;height:84%;z-index:2;background:#fffaf6;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:14% 12% 0;transition:transform .9s .55s cubic-bezier(.3,.9,.3,1)}
+.env-paper i{display:block;height:6px;border-radius:3px;background:#f2c6d3;margin-bottom:9px}
+.env-paper i:nth-child(2){width:70%}
+.env-front{inset:0;z-index:3;background:var(--p1);border-radius:10px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-flap{inset:0;z-index:4;background:var(--p1);filter:brightness(.92);border-radius:10px;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;transition:transform .6s ease,z-index 0s .3s}
+.seal{left:50%;top:58%;z-index:5;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#b3205f;display:grid;place-items:center;font-size:20px;transform:translate(-50%,-50%);transition:transform .3s,opacity .3s}
+.open .env-flap{transform:rotateX(180deg);z-index:1}
+.open .env-paper{transform:translateY(-52%)}
+.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+
+/* Pantalla 2: flor */
+main{position:relative;z-index:1;min-height:100vh;max-width:640px;margin:0 auto;padding:32px 20px;display:flex;flex-direction:column;justify-content:center}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:clamp(2.4rem,9vw,4rem);line-height:1.05;text-align:center;margin:8px 0 0;letter-spacing:-.02em;opacity:0;animation:fade 1s ease forwards;animation-delay:2.2s}
+@keyframes fade{to{opacity:1}}
+.msg{max-width:30em;margin:22px auto 0;padding:0 4px 24px;text-align:center;font-family:"Fraunces",Georgia,serif;font-size:1.2rem;line-height:1.7;opacity:0;animation:fade 1.2s ease forwards;animation-delay:3.2s}
+.msg p{margin:0 0 .9em}
+.msg .sign{font-style:italic;color:var(--soft)}
+svg.bouquet{display:block;width:100%;max-width:460px;margin:0 auto}
+.stem{fill:none;stroke:var(--leaf);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:grow 1.4s ease-out forwards;animation-delay:var(--d)}
+.leaf{fill:var(--leaf);transform-box:fill-box;transform-origin:0% 50%;transform:scale(0);animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d)}
+.head{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-40deg);animation:bloom 1s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:var(--d)}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes bloom{to{transform:scale(1) rotate(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .env-paper,.env-flap,.seal{transition:none}
+  .intro.leave{animation:none}
+  .stem{animation:none;stroke-dashoffset:0}
+  .leaf,.head{animation:none;transform:none}
+  h1,.msg{animation:none;opacity:1}
+  .petal{animation-name:soft;top:var(--top,20vh)}
+}
+</style>
+</head>
+<body>
+
+<section class="intro" id="intro">
+  <p class="hint">Tienes una carta</p>
+  <button class="env" id="env" type="button" aria-label="Abrir la carta">
+    <span class="env-back"></span>
+    <span class="env-paper"><i></i><i></i><i></i></span>
+    <span class="env-front"></span>
+    <span class="env-flap"></span>
+    <span class="seal" aria-hidden="true">♥</span>
+  </button>
+  <p class="tap">Toca el sobre para abrirlo</p>
+</section>
+
+<main id="card" hidden>
+  <svg class="bouquet" id="bouquet" viewBox="0 0 400 350" role="img" aria-label="Un ramo de flores que se abre"></svg>
+  <h1>Feliz Día de la Madre</h1>
+  <div class="msg">
+    <p>Quería aprovechar el día para saludarla y desearle que lo disfrute mucho.</p>
+    <p>Casi siempre las mamás están pendientes de todos, así que ojalá hoy le toque a usted descansar y que la consientan un poco.</p>
+    
+    <p>Espero que hoy esté tranquila, que coma rico y que no tenga que estar pendiente de nada. Se merece un día así.</p>
+    <p>Para mí es un gusto poder saludarla en un día tan especial. Le deseo mucha salud, tranquilidad y alegría, hoy y siempre.</p>
+    <p>Que esté rodeada de su gente, que se ría mucho y que se sienta muy querida.</p>
+    <p class="sign">Un abrazo grande.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  /* Ramo */
+  var NS="http://www.w3.org/2000/svg", svg=document.getElementById("bouquet");
+  var flowers=[
+    {x:70,y:160,c:"--p1",r:26},{x:135,y:95,c:"--p2",r:32},{x:205,y:62,c:"--p3",r:38},
+    {x:275,y:105,c:"--p2",r:30},{x:335,y:165,c:"--p1",r:25}
+  ];
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  flowers.forEach(function(f,i){
+    var d=(i*0.22).toFixed(2)+"s";
+    var cx=200+(f.x-200)*0.3;
+    var s=el("path",{"class":"stem",pathLength:1,d:"M200 325 Q"+cx+" 250 "+f.x+" "+(f.y+f.r*0.3)});
+    s.style.setProperty("--d",d);
+    var t=0.4,px=(1-t)*(1-t)*200+2*(1-t)*t*cx+t*t*f.x,py=(1-t)*(1-t)*325+2*(1-t)*t*250+t*t*(f.y+f.r*0.3);
+    var lg=el("g",{transform:"translate("+px+" "+py+") rotate("+(f.x<200?35:-35)+") scale("+(f.x<200?-1:1)+" 1)"});
+    var lf=el("path",{"class":"leaf",d:"M0 0 C8 -12 26 -14 40 -4 C26 8 8 10 0 0z"},lg);
+    lf.style.setProperty("--d",(0.9+i*0.22).toFixed(2)+"s");
+    var o=el("g",{transform:"translate("+f.x+" "+f.y+")"});
+    var g=el("g",{"class":"head"},o);
+    var inner=el("g",{},g);
+    for(var k=0;k<10;k++){
+      var p=el("ellipse",{cx:0,cy:-f.r*0.52,rx:f.r*0.23,ry:f.r*0.5,transform:"rotate("+(k*36)+")"},inner);
+      p.setAttribute("style","fill:var("+f.c+");stroke:var(--bg);stroke-width:1.5");
+    }
+    el("circle",{r:f.r*0.3,style:"fill:var(--gold)"},inner);
+    g.style.setProperty("--d",(1.2+i*0.22).toFixed(2)+"s");
+  });
+  el("path",{d:"M166 318 L234 318 L224 344 L176 344z",style:"fill:var(--p2)"});
+  el("rect",{x:158,y:310,width:84,height:12,rx:4,style:"fill:var(--p1)"});
+
+  /* Pétalos que caen */
+  var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var cols=["#ff7a9c","#e0407f","#ff9e5e","#ffc857"],count=0;
+  function petal(delay){
+    var p=document.createElement("div");p.className="petal";
+    var sz=12+Math.random()*12;
+    p.style.width=sz+"px";p.style.height=sz*1.4+"px";
+    p.style.left=Math.random()*100+"vw";
+    p.style.background=cols[count++%cols.length];
+    p.style.animationDuration=(4+Math.random()*3)+"s";
+    p.style.animationDelay=delay+"s";
+    p.style.setProperty("--dx",(Math.random()*160-80)+"px");
+    p.style.setProperty("--rot",(Math.random()*720-360)+"deg");
+    if(reduce)p.style.setProperty("--top",Math.random()*80+"vh");
+    p.addEventListener("animationend",function(){p.remove()});
+    document.body.appendChild(p);
+  }
+  function startPetals(){
+    var n=reduce?14:26;
+    for(var i=0;i<n;i++)petal(Math.random()*1.5);
+    if(!reduce)setInterval(function(){if(!document.hidden)petal(0)},380);
+  }
+
+  /* Sobre */
+  var env=document.getElementById("env"),intro=document.getElementById("intro"),card=document.getElementById("card"),opened=false;
+  env.addEventListener("click",function(){
+    if(opened)return;opened=true;
+    env.classList.add("open");
+    env.setAttribute("aria-label","Carta abierta");
+    startPetals();
+    setTimeout(function(){
+      intro.classList.add("leave");
+      setTimeout(function(){intro.hidden=true;card.hidden=false;window.scrollTo(0,0)},reduce?0:600);
+    },reduce?300:2300);
+  });
+})();
+</script>
+</body>
+</html>
